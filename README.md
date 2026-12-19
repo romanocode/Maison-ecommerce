@@ -1,63 +1,67 @@
-# MAISON — E-commerce de mode contemporaine française
+# MAISON — E-commerce de moda contemporánea francesa
 
 > **L'Art de S'habiller**
 
-## Description générale
+## Descripción general
 
-MAISON est une marque fictive de mode contemporaine française. Ce projet consiste en le développement de sa boutique en ligne, en commençant par la page d'accueil (`index.html`) qui établit le système de design utilisé par le reste de l'équipe.
+MAISON es una marca ficticia de moda contemporánea francesa. Este proyecto consiste en el desarrollo de su tienda en línea, comenzando por la página de inicio (`index.html`), que establece el sistema de diseño que utilizará el resto del equipo.
 
-Le projet fait partie d'un exercice pratique collaboratif de développement web. Chaque membre de l'équipe développe une vue :
+El proyecto forma parte de una práctica colaborativa de desarrollo web. Cada integrante del equipo desarrolla una vista:
 
-| Vue | Fichier | Responsable |
+| Vista | Archivo | Responsable |
 |---|---|---|
-| Accueil | `index.html` | (ce dépôt — fait) |
-| Catalogue | `catalog.html` | membre 2 |
-| Produit | `product.html` | membre 3 |
-| Panier | `cart.html` | membre 4 |
-| Paiement | `checkout.html` | membre 5 |
+| Inicio | `index.html` | (este repositorio — hecha) |
+| Catálogo | `catalog.html` | integrante 2 |
+| Producto | `product.html` | integrante 3 |
+| Carrito | `cart.html` | integrante 4 |
+| Pago (Checkout) | `checkout.html` | integrante 5 |
 
-## Concept de la marque
+## Concepto de la marca
 
-MAISON combine l'élégance française, le minimalisme et des vêtements essentiels intemporels. L'identité transmet la sophistication, l'exclusivité, la simplicité et la modernité. Références esthétiques : COS, ARKET, Massimo Dutti et les marques éditoriales de la mode française (sans copier les designs existants).
+MAISON combina la elegancia francesa, el minimalismo y prendas esenciales atemporales. La identidad transmite sofisticación, exclusividad, sencillez y modernidad. Referencias estéticas: COS, ARKET, Massimo Dutti y las marcas editoriales de la moda francesa (sin copiar diseños existentes).
 
-- **Marché** : France
-- **Langue de l'interface** : français
-- **Monnaie** : euro (€)
+- **Mercado**: Francia
+- **Idiomas de la interfaz**: francés y español (selector FR/ES)
+- **Moneda**: euro (€)
 
-## Objectif du projet
+## Objetivo del proyecto
 
-Livrer une page d'accueil professionnelle, prête à présenter à un client, et documenter un système de design (voir [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)) pour que les vues Catalogue, Produit, Panier et Paiement restent parfaitement cohérentes.
+Entregar una página de inicio profesional, lista para presentar a un cliente, y documentar un sistema de diseño (ver [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)) para que las vistas Catálogo, Producto, Carrito y Pago mantengan una coherencia visual perfecta.
 
-## Technologies utilisées
+## Tecnologías utilizadas
 
-- HTML5 sémantique
-- CSS3 (feuille personnalisée `css/styles.css`, réservée aux ajustements non pratiques en Tailwind)
-- **Tailwind CSS via CDN** — décision documentée : le CDN facilite le prototypage et évite toute chaîne de build. Pour la mise en production, il faudrait le remplacer par la CLI Tailwind (fichier `tailwind.config.js` + purge des classes non utilisées).
-- JavaScript Vanilla (aucun framework)
-- Google Fonts : Cormorant Garamond (titres) + DM Sans (interface)
+- HTML5 semántico
+- CSS3 (hoja personalizada `css/styles.css`, reservada para ajustes no prácticos en Tailwind)
+- **Tailwind CSS vía CDN** — decisión documentada: el CDN facilita el prototipado y evita cualquier cadena de compilación. Para pasar a producción habría que sustituirlo por la CLI de Tailwind (archivo `tailwind.config.js` + purga de clases no utilizadas).
+- JavaScript Vanilla (ningún framework)
+- Google Fonts: Cormorant Garamond (títulos) + DM Sans (interfaz)
 
-**Non utilisé volontairement** : React, Next.js, Vue, Angular, TypeScript, Bootstrap, Vite, tout autre framework ou bibliothèque.
+**No se utiliza voluntariamente**: React, Next.js, Vue, Angular, TypeScript, Bootstrap, Vite, ni ningún otro framework o librería.
 
-## Fonctionnalités implémentées
+## Funcionalidades implementadas
 
-- Navbar responsive fixe : logotype, navigation principale, recherche, sélecteur FR/EN, compte, panier
-- Menu mobile plein écran
-- Panneau de recherche (redirige vers le catalogue avec le mot-clé)
-- Menu utilisateur déroulant
-- Hero éditorial avec photographie de campagne
-- Section Nouveautés (4 produits, étiquette NEW, interaction au survol)
-- Section Les incontournables (4 produits, étiquette BESTSELLER)
-- Bannière éditoriale avec appel à l'action
-- Footer trois colonnes + copyright
-- Données structurées Schema.org (Organization, WebSite, Product) en JSON-LD
-- Design responsive (mobile, tablette, desktop) sans débordement horizontal
+- Barra de anuncio superior con aviso de envío
+- Navbar fija y responsive: logotipo, navegación con las 5 vistas del proyecto, buscador, selector FR/ES, cuenta y carrito
+- Menú móvil a pantalla completa
+- Panel de búsqueda (redirige al catálogo con la palabra clave)
+- Menú de usuario desplegable
+- Selector de idioma funcional FR/ES: traduce toda la página (navegación, hero, secciones, etiquetas, banner, footer y mensajes del buscador), detecta el idioma del navegador y recuerda la elección del visitante
+- Hero editorial con fotografía de campaña
+- Sección Novedades (4 productos, etiqueta NEW, interacción al pasar el cursor)
+- Sección Los Imprescindibles (4 productos, etiqueta BESTSELLER)
+- Cinta deslizante con el lema de la marca
+- Banner editorial con llamada a la acción
+- Animaciones de aparición de secciones al hacer scroll
+- Footer de tres columnas + derechos de autor
+- Datos estructurados Schema.org (Organization, WebSite, Product) en JSON-LD
+- Diseño responsive (móvil, tablet, escritorio) sin desbordamiento horizontal
 
-**Non implémenté volontairement** : backend, authentification réelle, inventaire réel, paiement. Aucune fonctionnalité n'est simulée comme étant réelle.
+**No implementado voluntariamente**: backend, autenticación real, inventario real, pasarela de pago. Ninguna funcionalidad se simula como real.
 
-## Structure des dossiers
+## Estructura de carpetas
 
 ```
-maison-ecommerce/
+proyecto/
 │
 ├── index.html
 │
@@ -68,7 +72,7 @@ maison-ecommerce/
 │   └── main.js
 │
 ├── assets/
-│   ├── images/          (hero.jpg, products/ — actuel: photos via URL)
+│   ├── images/          (hero, products/ — actualmente: fotos vía URL)
 │   └── icons/
 │
 ├── README.md
@@ -76,49 +80,50 @@ maison-ecommerce/
 └── DESIGN_SYSTEM.md
 ```
 
-Remarque : les photographies sont actuellement référencées par URL (banque d'images libre de droits). Pour une livraison finale, télécharger les images dans `assets/images/` et mettre à jour les attributs `src`.
+Nota: las fotografías se referencian actualmente por URL (banca de imágenes libre de derechos). Para una entrega final, descargar las imágenes a `assets/images/` y actualizar los atributos `src`.
 
-## Instructions pour exécuter le projet
+## Instrucciones para ejecutar el proyecto
 
-Aucune installation ni build n'est nécessaire.
+No se necesita ninguna instalación ni compilación.
 
-1. Cloner ou télécharger le dossier `maison-ecommerce/`.
-2. Ouvrir `index.html` dans un navigateur.
+1. Clonar o descargar la carpeta del proyecto.
+2. Abrir `index.html` en un navegador.
 
-Ou, pour un serveur local (recommandé) :
+O bien, con un servidor local (recomendado):
 
 ```bash
-# depuis le dossier maison-ecommerce/
+# desde la carpeta del proyecto
 python3 -m http.server 8080
-# puis ouvrir http://localhost:8080
+# luego abrir http://localhost:8080
 ```
 
-## Organisation du travail collaboratif
+## Organización del trabajo colaborativo
 
-- **Ce dépôt** contient la page d'accueil et le système de design de référence.
-- Les autres membres développent leurs vues dans le même dossier, en réutilisant la navbar et le footer existants (copier le bloc `<header>` et `<footer>` de `index.html`).
-- Toute nouvelle couleur, typographie, bouton ou style doit respecter [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) et être validé par l'équipe avant ajout.
-- Le JavaScript partagé (menu, recherche, compte) se trouve dans `js/main.js` ; ne pas dupliquer cette logique dans d'autres fichiers.
+- **Este repositorio** contiene la página de inicio y el sistema de diseño de referencia.
+- Los demás integrantes desarrollan sus vistas en la misma carpeta, reutilizando la navbar y el footer existentes (copiar el bloque `<header>` y `<footer>` de `index.html`).
+- Toda nueva pantalla, tipografía, botón o estilo debe respetar [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) y ser validado por el equipo antes de añadirse.
+- El JavaScript compartido (menú, búsqueda, cuenta, selector de idioma) se encuentra en `js/main.js`; no duplicar esa lógica en otros archivos.
+- Las traducciones FR/ES viven en el objeto `TRADUCCIONES` de `js/main.js`; al añadir textos nuevos a cualquier vista, añadir también sus claves de traducción.
 
-## Flux de travail Git
+## Flujo de trabajo Git
 
 ```
-main            → branche stable, toujours livrable
-├── feature/…   → une branche par fonctionnalité ou par vue
+main            → rama estable, siempre entregable
+├── feature/…   → una rama por funcionalidad o por vista
 ```
 
-Conventions :
+Convenciones:
 
-1. Créer une branche depuis `main` : `git checkout -b feature/catalogue`
-2. Commits courts et descriptifs : `feat: ajout des filtres du catalogue`
-3. Pull Request vers `main` avec revue d'un coéquipier avant fusion
-4. Ne jamais travailler directement sur `main`
+1. Crear una rama desde `main`: `git checkout -b feature/catalogo`
+2. Commits cortos y descriptivos: `feat: añadir filtros del catálogo`
+3. Pull Request hacia `main` con revisión de un compañero antes de fusionar
+4. Nunca trabajar directamente sobre `main`
 
-## État actuel du développement
+## Estado actual del desarrollo
 
-- [x] Page d'accueil (`index.html`) — terminée
-- [x] Système de design (`DESIGN_SYSTEM.md`) — terminé
-- [ ] Catalogue (`catalog.html`) — à faire
-- [ ] Produit (`product.html`) — à faire
-- [ ] Panier (`cart.html`) — à faire
-- [ ] Paiement (`checkout.html`) — à faire
+- [x] Página de inicio (`index.html`) — terminada
+- [x] Sistema de diseño (`DESIGN_SYSTEM.md`) — terminado
+- [ ] Catálogo (`catalog.html`) — pendiente
+- [ ] Producto (`product.html`) — pendiente
+- [ ] Carrito (`cart.html`) — pendiente
+- [ ] Pago (`checkout.html`) — pendiente
