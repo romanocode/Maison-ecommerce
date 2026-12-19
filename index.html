@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Ecommerce Homepage And Design System</title>
+  <meta name="description" content="MAISON — Des essentiels intemporels. Une nouvelle vision du style. Découvrez la collection Automne / Hiver.">
+
+  <!-- Google Fonts : Cormorant Garamond (titres) + DM Sans (interface) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN — décision documentée dans le README) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir:   '#171717',
+            ivory:  '#F7F5F0',
+            sable:  '#D8D0C4',
+            taupe:  '#A69A89',
+            blanc:  '#FFFFFF'
+          },
+          fontFamily: {
+            titre: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            texte: ['"DM Sans"', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Styles personnalisés : uniquement ce qui n'est pas pratique en Tailwind -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Données structurées Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "MAISON",
+        "slogan": "L'Art de S'habiller",
+        "url": "https://www.maison-example.fr/",
+        "email": "contact@maison-example.fr",
+        "sameAs": [
+          "https://www.instagram.com/maison.example",
+          "https://www.pinterest.com/maison.example"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "MAISON",
+        "url": "https://www.maison-example.fr/",
+        "inLanguage": "fr-FR",
+        "publisher": { "@type": "Organization", "name": "MAISON" }
+      },
+      {
+        "@type": "Product",
+        "name": "Manteau Trench Camille",
+        "brand": { "@type": "Brand", "name": "MAISON" },
+        "category": "Vêtements",
+        "offers": {
+          "@type": "Offer",
+          "price": "289.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Robe Fluide Éloïse",
+        "brand": { "@type": "Brand", "name": "MAISON" },
+        "category": "Vêtements",
+        "offers": {
+          "@type": "Offer",
+          "price": "159.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Trench Rive Gauche",
+        "brand": { "@type": "Brand", "name": "MAISON" },
+        "category": "Vêtements",
+        "offers": {
+          "@type": "Offer",
+          "price": "245.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Sac Cabas Léa",
+        "brand": { "@type": "Brand", "name": "MAISON" },
+        "category": "Accessoires",
+        "offers": {
+          "@type": "Offer",
+          "price": "189.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-ivory text-noir font-texte antialiased">
+
+  <!-- ============================================================ -->
+  <!-- BANDEAU D'ANNONCE                                             -->
+  <!-- ============================================================ -->
+  <div id="bandeau-annonce" class="fixed top-0 inset-x-0 z-50 bg-noir text-ivory text-[10px] sm:text-[11px] uppercase tracking-[0.2em] h-8 flex items-center justify-center overflow-hidden">
+    <span data-i18n="annonce">Livraison offerte en France à partir de 150 € — Retours gratuits sous 30 jours</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- NAVBAR                                                        -->
+  <!-- ============================================================ -->
+  <header id="navbar" class="fixed top-8 inset-x-0 z-50 bg-ivory/95 backdrop-blur border-b border-noir/10 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="flex items-center justify-between h-14 md:h-16">
+
+        <!-- Bouton menu mobile -->
+        <div class="flex items-center gap-1 lg:hidden">
+          <button id="btn-menu-mobile" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
+                  class="p-2 -ml-2 text-noir hover:text-taupe transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Logotype -->
+        <a href="index.html" class="lg:shrink-0 lg:flex-1 flex items-center" aria-label="MAISON — Accueil">
+          <span class="font-titre text-xl md:text-2xl tracking-[0.35em] font-medium">MAISON</span>
+        </a>
+
+        <!-- Navigation principale : les 5 vues du projet -->
+        <nav class="hidden lg:flex items-center justify-center gap-7 xl:gap-9 flex-1" aria-label="Navigation principale">
+          <a href="index.html" data-i18n="nav_accueil" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Accueil</a>
+          <a href="catalog.html" data-i18n="nav_catalogue" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Catalogue</a>
+          <a href="product.html" data-i18n="nav_produit" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Produit</a>
+          <a href="cart.html" data-i18n="nav_panier" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Panier</a>
+          <a href="checkout.html" data-i18n="nav_checkout" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Commander</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex flex-1 items-center justify-end gap-0.5 sm:gap-1">
+
+          <!-- Recherche -->
+          <button id="btn-recherche" type="button" aria-label="Rechercher" aria-expanded="false"
+                  class="p-2 text-noir hover:text-taupe transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+          </button>
+
+          <!-- Sélecteur de langue -->
+          <div class="hidden sm:flex items-center text-[11px] uppercase tracking-[0.15em] text-noir/70" aria-label="Sélecteur de langue">
+            <button type="button" class="langue-option px-1.5 py-1" data-langue="fr" aria-pressed="true">FR</button>
+            <span class="text-noir/30">/</span>
+            <button type="button" class="langue-option px-1.5 py-1" data-langue="es" aria-pressed="false">ES</button>
+          </div>
+
+          <!-- Compte utilisateur -->
+          <div class="relative">
+            <button id="btn-compte" type="button" aria-label="Mon compte" aria-expanded="false"
+                    class="p-2 text-noir hover:text-taupe transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+              </svg>
+            </button>
+            <!-- Menu déroulant utilisateur -->
+            <div id="menu-compte" class="hidden absolute right-0 top-full mt-2 w-56 bg-blanc border border-noir/10 py-3 shadow-sm">
+              <p class="px-5 pb-2 text-[11px] uppercase tracking-[0.15em] text-noir/50" data-i18n="cuenta_titulo">Mon compte</p>
+              <a href="#" class="block px-5 py-2 text-sm hover:bg-ivory transition-colors" data-i18n="cuenta_conexion">Connexion</a>
+              <a href="#" class="block px-5 py-2 text-sm hover:bg-ivory transition-colors" data-i18n="cuenta_crear">Créer un compte</a>
+              <a href="#" class="block px-5 py-2 text-sm hover:bg-ivory transition-colors" data-i18n="cuenta_pedidos">Mes commandes</a>
+            </div>
+          </div>
+
+          <!-- Panier -->
+          <a href="cart.html" aria-label="Panier" class="p-2 text-noir hover:text-taupe transition-colors relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.069.435 1.119 1.007Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panneau de recherche -->
+    <div id="panneau-recherche" class="hidden border-t border-noir/10 bg-ivory">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+        <form id="form-recherche" role="search" class="flex items-center gap-3 border-b border-noir/30 pb-2">
+          <svg class="w-5 h-5 text-taupe" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+          <input id="champ-recherche" type="search" autocomplete="off"
+                 placeholder="Rechercher un produit…"
+                 class="w-full bg-transparent text-sm placeholder:text-noir/40 focus:outline-none"
+                 aria-label="Rechercher un produit">
+          <button type="button" id="btn-fermer-recherche" aria-label="Fermer la recherche"
+                  class="text-[11px] uppercase tracking-[0.15em] text-noir/60 hover:text-noir transition-colors" data-i18n="buscar_cerrar">Fermer</button>
+        </form>
+        <div id="resultats-recherche" class="pt-4 text-sm text-noir/60"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile plein écran -->
+  <nav id="menu-mobile" class="hidden fixed inset-0 z-[60] bg-ivory flex-col pt-5 pb-10 px-6" aria-label="Navigation mobile">
+    <div class="flex items-center justify-between">
+      <span class="font-titre text-2xl tracking-[0.35em] font-medium">MAISON</span>
+      <button id="btn-fermer-menu" type="button" aria-label="Fermer le menu"
+              class="p-2 text-noir hover:text-taupe transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-1">
+      <a href="index.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10" data-i18n="nav_accueil">Accueil</a>
+      <a href="catalog.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10" data-i18n="nav_catalogue">Catalogue</a>
+      <a href="product.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10" data-i18n="nav_produit">Produit</a>
+      <a href="cart.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10" data-i18n="nav_panier">Panier</a>
+      <a href="checkout.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10" data-i18n="nav_checkout">Commander</a>
+    </div>
+
+    <div class="mt-8 flex items-center gap-3 text-[12px] uppercase tracking-[0.15em] text-noir/70">
+      <button type="button" class="langue-option px-1.5" data-langue="fr" aria-pressed="true">FR</button>
+      <span class="text-noir/30">/</span>
+      <button type="button" class="langue-option px-1.5" data-langue="es" aria-pressed="false">ES</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- MAIN                                                          -->
+  <!-- ============================================================ -->
+  <main class="pt-24 md:pt-28">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="relative" aria-labelledby="titre-hero">
+      <div class="relative h-[82vh] min-h-[540px] max-h-[900px] overflow-hidden">
+        <img src="https://images.pexels.com/photos/22634829/pexels-photo-22634829.jpeg?auto=compress&cs=tinysrgb&w=1600"
+             alt="Femme élégante portant un trench-coat et un chapeau, photographiée dans un style éditorial pour la collection Automne / Hiver de MAISON"
+             class="absolute inset-0 w-full h-full object-cover object-top hero-img" fetchpriority="high">
+
+        <div class="absolute inset-0 bg-noir/25"></div>
+
+        <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-16 md:items-center md:pb-0">
+          <div class="max-w-xl text-blanc">
+            <p class="text-[11px] uppercase tracking-[0.25em] mb-5" data-i18n="hero_etiqueta">Collection Automne / Hiver</p>
+            <h1 id="titre-hero" class="font-titre text-4xl sm:text-5xl md:text-6xl leading-[1.1] font-medium mb-5">
+              <span data-i18n="hero_titulo">L'élégance dans la simplicité.</span>
+            </h1>
+            <p class="text-sm md:text-base leading-relaxed text-blanc/90 mb-8 max-w-md" data-i18n="hero_subtitulo">
+              Des essentiels intemporels. Une nouvelle vision du style.
+            </p>
+            <a href="catalog.html" class="btn-principal inline-block" data-i18n="hero_cta">Découvrir la collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CINTA DÉFILANTE ==================== -->
+    <div class="marquee bg-ivory border-b border-noir/10 py-4 overflow-hidden" aria-hidden="true">
+      <div class="marquee-piste flex whitespace-nowrap">
+        <span class="marquee-texto font-titre italic text-lg md:text-xl text-taupe">L'Art de S'habiller&nbsp;&nbsp;·&nbsp;&nbsp;Élégance française&nbsp;&nbsp;·&nbsp;&nbsp;Essentiels intemporels&nbsp;&nbsp;·&nbsp;&nbsp;Matières nobles&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+        <span class="marquee-texto font-titre italic text-lg md:text-xl text-taupe">L'Art de S'habiller&nbsp;&nbsp;·&nbsp;&nbsp;Élégance française&nbsp;&nbsp;·&nbsp;&nbsp;Essentiels intemporels&nbsp;&nbsp;·&nbsp;&nbsp;Matières nobles&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ==================== NOUVEAUTÉS ==================== -->
+    <section class="py-16 md:py-24" aria-labelledby="titre-nouveautes">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="flex items-end justify-between mb-10 md:mb-14 reveal">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-3" data-i18n="nouveautes_etiqueta">Nouveautés</p>
+            <h2 id="titre-nouveautes" class="font-titre text-3xl md:text-4xl font-medium leading-tight" data-i18n="nouveautes_titulo">Nouveaux lancements</h2>
+          </div>
+          <a href="catalog.html" class="hidden sm:inline-block text-[12px] uppercase tracking-[0.18em] border-b border-noir pb-0.5 hover:text-taupe hover:border-taupe transition-colors" data-i18n="tout_voir">Tout voir</a>
+        </div>
+
+        <div class="grille-produits flex gap-5 md:gap-8 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+
+          <!-- Produit 1 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/4456729/pexels-photo-4456729.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Trench-coat beige Camille porté par un mannequin sur fond clair, élégance moderne"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+                <span class="absolute top-3 left-3 bg-noir text-blanc text-[10px] uppercase tracking-[0.2em] px-2.5 py-1" data-i18n="etiqueta_new">New</span>
+              </div>
+              <h3 class="text-sm font-medium">Manteau Trench Camille</h3>
+              <p class="text-sm text-noir/60 mt-1">289,00&nbsp;€</p>
+            </a>
+          </article>
+
+          <!-- Produit 2 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/23440255/pexels-photo-23440255.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Robe fluide Éloïse en mouvement, silhouette élégante et naturelle"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+                <span class="absolute top-3 left-3 bg-noir text-blanc text-[10px] uppercase tracking-[0.2em] px-2.5 py-1" data-i18n="etiqueta_new">New</span>
+              </div>
+              <h3 class="text-sm font-medium">Robe Fluide Éloïse</h3>
+              <p class="text-sm text-noir/60 mt-1">159,00&nbsp;€</p>
+            </a>
+          </article>
+
+          <!-- Produit 3 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/19192216/pexels-photo-19192216.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Trench Rive Gauche beige porté en extérieur, allure parisienne et décontractée"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+              </div>
+              <h3 class="text-sm font-medium">Trench Rive Gauche</h3>
+              <p class="text-sm text-noir/60 mt-1">245,00&nbsp;€</p>
+            </a>
+          </article>
+
+          <!-- Produit 4 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/36664771/pexels-photo-36664771.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Manteau noir Odette avec lunettes de soleil et chapeau, portrait minimaliste et moderne"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+                <span class="absolute top-3 left-3 bg-noir text-blanc text-[10px] uppercase tracking-[0.2em] px-2.5 py-1" data-i18n="etiqueta_new">New</span>
+              </div>
+              <h3 class="text-sm font-medium">Manteau Noir Odette</h3>
+              <p class="text-sm text-noir/60 mt-1">320,00&nbsp;€</p>
+            </a>
+          </article>
+        </div>
+
+        <a href="catalog.html" class="sm:hidden inline-block mt-4 text-[12px] uppercase tracking-[0.18em] border-b border-noir pb-0.5" data-i18n="tout_voir">Tout voir</a>
+      </div>
+    </section>
+
+    <!-- ==================== LES INCONTOURNABLES ==================== -->
+    <section class="py-16 md:py-24 bg-blanc border-y border-noir/10" aria-labelledby="titre-incontournables">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="flex items-end justify-between mb-10 md:mb-14 reveal">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-3" data-i18n="incontournables_etiqueta">Les incontournables</p>
+            <h2 id="titre-incontournables" class="font-titre text-3xl md:text-4xl font-medium leading-tight" data-i18n="incontournables_titulo">Les plus vendus</h2>
+          </div>
+          <a href="catalog.html" class="hidden sm:inline-block text-[12px] uppercase tracking-[0.18em] border-b border-noir pb-0.5 hover:text-taupe hover:border-taupe transition-colors" data-i18n="tout_voir">Tout voir</a>
+        </div>
+
+        <div class="grille-produits flex gap-5 md:gap-8 overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+
+          <!-- Produit 1 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/20868117/pexels-photo-20868117.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Manteau beige Marceau, portrait chic et raffiné d'une femme élégante"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+                <span class="absolute top-3 left-3 bg-taupe text-blanc text-[10px] uppercase tracking-[0.2em] px-2.5 py-1" data-i18n="etiqueta_best">Bestseller</span>
+              </div>
+              <h3 class="text-sm font-medium">Manteau Beige Marceau</h3>
+              <p class="text-sm text-noir/60 mt-1">275,00&nbsp;€</p>
+            </a>
+          </article>
+
+          <!-- Produit 2 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/22432991/pexels-photo-22432991.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Sac Cabas Léa en cuir vert et beige, présenté en studio sur fond blanc"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+                <span class="absolute top-3 left-3 bg-taupe text-blanc text-[10px] uppercase tracking-[0.2em] px-2.5 py-1" data-i18n="etiqueta_best">Bestseller</span>
+              </div>
+              <h3 class="text-sm font-medium">Sac Cabas Léa</h3>
+              <p class="text-sm text-noir/60 mt-1">189,00&nbsp;€</p>
+            </a>
+          </article>
+
+          <!-- Produit 3 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/27902336/pexels-photo-27902336.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Foulard en soie et lunettes de soleil Héloïse, portrait noir et blanc élégant"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+              </div>
+              <h3 class="text-sm font-medium">Lunettes Héloïse</h3>
+              <p class="text-sm text-noir/60 mt-1">129,00&nbsp;€</p>
+            </a>
+          </article>
+
+          <!-- Produit 4 -->
+          <article class="carte-produit group flex-shrink-0 w-[70%] sm:w-[45%] md:w-auto reveal">
+            <a href="product.html" class="block">
+              <div class="relative overflow-hidden bg-sable aspect-[3/4] mb-4">
+                <img src="https://images.pexels.com/photos/25746339/pexels-photo-25746339.jpeg?auto=compress&cs=tinysrgb&w=800"
+                     alt="Trench Colette porté en environnement urbain moderne, chapeau et allure affirmée"
+                     class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" loading="lazy">
+                <span class="absolute top-3 left-3 bg-taupe text-blanc text-[10px] uppercase tracking-[0.2em] px-2.5 py-1" data-i18n="etiqueta_best">Bestseller</span>
+              </div>
+              <h3 class="text-sm font-medium">Trench Colette</h3>
+              <p class="text-sm text-noir/60 mt-1">259,00&nbsp;€</p>
+            </a>
+          </article>
+        </div>
+
+        <a href="catalog.html" class="sm:hidden inline-block mt-4 text-[12px] uppercase tracking-[0.18em] border-b border-noir pb-0.5" data-i18n="tout_voir">Tout voir</a>
+      </div>
+    </section>
+
+    <!-- ==================== BANNER ÉDITORIAL ==================== -->
+    <section class="py-16 md:py-24" aria-labelledby="titre-banner">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 items-stretch gap-8 md:gap-0">
+
+          <div class="relative overflow-hidden bg-sable h-[420px] sm:h-[520px] md:h-auto md:min-h-[560px] reveal">
+            <img src="https://images.pexels.com/photos/14653120/pexels-photo-14653120.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                 alt="Femme élégante portant un trench-coat beige et une robe, photographiée en pleine figure dans un style éditorial MAISON"
+                 class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+          </div>
+
+          <div class="flex items-center reveal">
+            <div class="md:pl-16 lg:pl-24 py-4">
+              <p class="text-[11px] uppercase tracking-[0.25em] text-taupe mb-5" data-i18n="banner_etiqueta">L'esprit MAISON</p>
+              <h2 id="titre-banner" class="font-titre text-3xl md:text-5xl font-medium leading-[1.15] mb-6" data-i18n="banner_titulo">
+                La beauté réside dans l'essentiel.
+              </h2>
+              <p class="text-sm md:text-base leading-relaxed text-noir/70 max-w-md mb-10" data-i18n="banner_texto">
+                Chaque pièce MAISON est pensée pour traverser les saisons : des matières nobles,
+                des coupes justes et une élégance qui ne crie jamais. Moins de vêtements,
+                mieux choisis.
+              </p>
+              <a href="catalog.html" class="btn-principal inline-block" data-i18n="hero_cta">Découvrir la collection</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="bg-noir text-ivory" aria-labelledby="titre-footer">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
+
+        <!-- Marque -->
+        <div class="col-span-2 md:col-span-1">
+          <p class="font-titre text-2xl tracking-[0.35em] font-medium mb-3">MAISON</p>
+          <p class="font-titre italic text-taupe text-sm mb-6">L'Art de S'habiller</p>
+          <p class="text-sm leading-relaxed text-ivory/60 max-w-xs" data-i18n="footer_descripcion">
+            Mode contemporaine française. Des essentiels intemporels, pensés pour durer.
+          </p>
+        </div>
+
+        <!-- Catégories -->
+        <nav aria-label="Catégories">
+          <h3 id="titre-footer" class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-5" data-i18n="footer_categorias">Catégories</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="catalog.html" class="footer-lien" data-i18n="cat_chaussures">Chaussures</a></li>
+            <li><a href="catalog.html" class="footer-lien" data-i18n="cat_chemises">Chemises</a></li>
+            <li><a href="catalog.html" class="footer-lien" data-i18n="cat_pantalons">Pantalons</a></li>
+            <li><a href="catalog.html" class="footer-lien" data-i18n="cat_accesorios">Accessoires</a></li>
+          </ul>
+        </nav>
+
+        <!-- Informations -->
+        <nav aria-label="Informations">
+          <h3 class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-5" data-i18n="footer_informaciones">Informations</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="footer-lien" data-i18n="info_condiciones">Conditions générales</a></li>
+            <li><a href="#" class="footer-lien" data-i18n="info_privacidad">Politique de confidentialité</a></li>
+            <li><a href="#" class="footer-lien" data-i18n="info_apropos">À propos</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-5" data-i18n="footer_contacto">Contact</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="mailto:contact@maison-example.fr" class="footer-lien">contact@maison-example.fr</a></li>
+            <li>
+              <a href="#" class="footer-lien">Instagram</a> ·
+              <a href="#" class="footer-lien">Pinterest</a>
+            </li>
+            <li><a href="#" class="footer-lien" data-i18n="info_servicio">Service client</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-ivory/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-ivory/50">&copy; 2026 MAISON. <span data-i18n="footer_derechos">Tous droits réservés.</span></p>
+        <p class="text-xs text-ivory/50" data-i18n="footer_conception">Conçu en France</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
