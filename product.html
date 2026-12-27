@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Ecommerce — Trench Camille Beige</title>
+  <meta name="description" content="Trench Camille Beige de MAISON. Descubre su silueta, tallas y cuidados.">
+
+  <!-- Google Fonts : Cormorant Garamond (títulos) + DM Sans (interfaz) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN — decisión documentada en el README) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir:   '#171717',
+            ivory:  '#F7F5F0',
+            sable:  '#D8D0C4',
+            taupe:  '#A69A89',
+            blanc:  '#FFFFFF'
+          },
+          fontFamily: {
+            titre: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            texte: ['"DM Sans"', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos personalizados : únicamente lo que no es práctico en Tailwind -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+
+<body class="bg-ivory text-noir font-texte antialiased">
+
+  <!-- ============================================================ -->
+  <!-- BANDEAU DE ANUNCIO                                             -->
+  <!-- ============================================================ -->
+  <div id="bandeau-anuncio" class="fixed top-0 inset-x-0 z-50 bg-noir text-ivory text-[10px] sm:text-[11px] uppercase tracking-[0.2em] h-8 flex items-center justify-center overflow-hidden">
+    <span>Envío gratis en Francia a partir de 150 € — Devoluciones gratuitas bajo 30 días</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- NAVBAR                                                         -->
+  <!-- ============================================================ -->
+  <header id="navbar" class="fixed top-8 inset-x-0 z-50 bg-ivory/95 backdrop-blur border-b border-noir/10 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      <div class="flex items-center justify-between h-14 md:h-16">
+
+        <!-- Botón menú móvil -->
+        <div class="flex items-center gap-1 lg:hidden">
+          <button id="btn-menu-mobile" type="button" aria-label="Abrir menú" popovertarget="menu-movil"
+                  class="p-2 -ml-2 text-noir hover:text-taupe transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Logotipo -->
+        <a href="index.html" class="lg:shrink-0 lg:flex-1 flex items-center" aria-label="MAISON — Inicio">
+          <span class="font-titre text-xl md:text-2xl tracking-[0.35em] font-medium">MAISON</span>
+        </a>
+
+        <!-- Navegación principal : las 5 vistas del proyecto -->
+        <nav class="hidden lg:flex items-center justify-center gap-7 xl:gap-9 flex-1" aria-label="Navegación principal">
+          <a href="index.html" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Inicio</a>
+          <a href="catalog.html" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Catálogo</a>
+          <a href="product.html" aria-current="page" class="nav-lien text-[12px] uppercase tracking-[0.18em] font-bold after:!transform-none">Producto</a>
+          <a href="cart.html" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Carrito</a>
+          <a href="checkout.html" class="nav-lien text-[12px] uppercase tracking-[0.18em]">Pagar</a>
+        </nav>
+
+        <!-- Acciones -->
+        <div class="flex flex-1 items-center justify-end gap-0.5 sm:gap-1">
+
+          <!-- Búsqueda -->
+          <button id="btn-buscar" type="button" aria-label="Buscar" aria-expanded="false"
+                  class="p-2 text-noir hover:text-taupe transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+          </button>
+
+          <!-- Selector de idioma -->
+          <div class="hidden sm:flex items-center text-[11px] uppercase tracking-[0.15em] text-noir/70" aria-label="Selector de idioma">
+            <button type="button" class="langue-option lengua-activa px-1.5 py-1" data-idioma="es" aria-pressed="true">ES</button>
+            <span class="text-noir/30">/</span>
+            <button type="button" class="langue-option px-1.5 py-1" data-idioma="fr" aria-pressed="false">FR</button>
+          </div>
+
+          <!-- Cuenta de usuario -->
+          <div class="relative">
+            <button id="btn-cuenta" type="button" aria-label="Mi cuenta" aria-expanded="false"
+                    class="p-2 text-noir hover:text-taupe transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+              </svg>
+            </button>
+            <!-- Menú desplegable usuario -->
+            <div id="menu-cuenta" class="hidden absolute right-0 top-full mt-2 w-56 bg-blanc border border-noir/10 py-3 shadow-sm">
+              <p class="px-5 pb-2 text-[11px] uppercase tracking-[0.15em] text-noir/50">Mi cuenta</p>
+              <a href="#" class="block px-5 py-2 text-sm hover:bg-ivory transition-colors">Iniciar sesión</a>
+              <a href="#" class="block px-5 py-2 text-sm hover:bg-ivory transition-colors">Crear una cuenta</a>
+              <a href="#" class="block px-5 py-2 text-sm hover:bg-ivory transition-colors">Mis pedidos</a>
+            </div>
+          </div>
+
+          <!-- Carrito -->
+          <a href="cart.html" aria-label="Carrito" class="p-2 text-noir hover:text-taupe transition-colors relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.069.435 1.119 1.007Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de búsqueda -->
+    <div id="panel-buscar" class="hidden border-t border-noir/10 bg-ivory">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+        <form id="form-buscar" role="search" class="flex items-center gap-3 border-b border-noir/30 pb-2">
+          <svg class="w-5 h-5 text-taupe" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+          <label for="campo-buscar" class="sr-only">Buscar un producto</label>
+          <input id="campo-buscar" type="search" autocomplete="off"
+                 placeholder="Buscar un producto…"
+                 class="w-full bg-transparent text-sm placeholder:text-noir/40 focus:outline-none"
+                 aria-label="Buscar un producto">
+          <button type="button" id="btn-cerrar-buscar" aria-label="Cerrar búsqueda"
+                  class="text-[11px] uppercase tracking-[0.15em] text-noir/60 hover:text-noir transition-colors">Cerrar</button>
+        </form>
+        <div id="resultados-buscar" class="pt-4 text-sm text-noir/60"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil a pantalla completa -->
+  <nav id="menu-movil" popover class="hidden fixed inset-0 z-[60] m-0 h-[100dvh] max-h-none w-full max-w-none flex-col overflow-y-auto bg-ivory px-6 pb-10 pt-5 text-noir [&:popover-open]:flex lg:[&:popover-open]:hidden" aria-label="Navegación móvil">
+    <div class="flex items-center justify-between">
+      <span class="font-titre text-2xl tracking-[0.35em] font-medium">MAISON</span>
+      <button id="btn-cerrar-menu" type="button" aria-label="Cerrar menú" popovertarget="menu-movil" popovertargetaction="hide"
+              class="p-2 text-noir hover:text-taupe transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-1">
+      <a href="index.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10">Inicio</a>
+      <a href="catalog.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10">Catálogo</a>
+      <a href="product.html" aria-current="page" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10 font-semibold underline underline-offset-4">Producto</a>
+      <a href="cart.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10">Carrito</a>
+      <a href="checkout.html" class="menu-mobile-lien font-titre text-3xl py-3 border-b border-noir/10">Pagar</a>
+    </div>
+
+    <div class="mt-8 flex items-center gap-3 text-[12px] uppercase tracking-[0.15em] text-noir/70">
+      <button type="button" class="langue-option lengua-activa px-1.5" data-idioma="es" aria-pressed="true">ES</button>
+      <span class="text-noir/30">/</span>
+      <button type="button" class="langue-option px-1.5" data-idioma="fr" aria-pressed="false">FR</button>
+    </div>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- MAIN                                                           -->
+  <!-- ============================================================ -->
+  <main id="contenido" class="mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-32 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="mb-6 text-[11px] uppercase tracking-[0.15em] text-noir/70 md:mb-8">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="index.html" class="hover:underline">Inicio</a></li>
+        <li class="flex items-center gap-2"><span aria-hidden="true">/</span><a href="catalog.html" class="hover:underline">Catálogo</a></li>
+        <li class="flex items-center gap-2"><span aria-hidden="true">/</span><span aria-current="page" class="text-noir">Producto</span></li>
+      </ol>
+    </nav>
+
+    <section aria-labelledby="nombre-producto" class="grid items-start gap-10 md:grid-cols-2 lg:gap-16">
+      <fieldset class="group min-w-0">
+        <legend class="sr-only">Galería del Trench Camille Beige</legend>
+        <div class="aspect-[3/4] overflow-hidden bg-sable">
+          <img src="https://images.pexels.com/photos/4456729/pexels-photo-4456729.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Silueta del trench Camille en tono beige"
+               width="800" height="1000" fetchpriority="high"
+               class="h-full w-full object-cover transition-transform duration-700 group-has-[#vista-superior:checked]:origin-top group-has-[#vista-superior:checked]:scale-150 group-has-[#vista-central:checked]:scale-150">
+        </div>
+        <ul class="mt-4 grid max-w-xs grid-cols-3 gap-3 sm:gap-4">
+          <li>
+            <input type="radio" id="vista-completa" name="vista" class="peer sr-only" checked>
+            <label for="vista-completa" class="block cursor-pointer border border-noir/20 p-1 peer-checked:border-noir peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">
+              <span class="sr-only">Vista completa</span>
+              <span class="block aspect-square overflow-hidden bg-sable">
+                <img src="https://images.pexels.com/photos/4456729/pexels-photo-4456729.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Encuadre completo del trench Camille" width="800" height="1000" loading="lazy" class="h-full w-full object-cover">
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="radio" id="vista-superior" name="vista" class="peer sr-only">
+            <label for="vista-superior" class="block cursor-pointer border border-noir/20 p-1 peer-checked:border-noir peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">
+              <span class="sr-only">Ampliar la parte superior</span>
+              <span class="block aspect-square overflow-hidden bg-sable">
+                <img src="https://images.pexels.com/photos/4456729/pexels-photo-4456729.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Encuadre superior de la fotografía del trench" width="800" height="1000" loading="lazy" class="h-full w-full origin-top scale-150 object-cover">
+              </span>
+            </label>
+          </li>
+          <li>
+            <input type="radio" id="vista-central" name="vista" class="peer sr-only">
+            <label for="vista-central" class="block cursor-pointer border border-noir/20 p-1 peer-checked:border-noir peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">
+              <span class="sr-only">Ampliar la parte central</span>
+              <span class="block aspect-square overflow-hidden bg-sable">
+                <img src="https://images.pexels.com/photos/4456729/pexels-photo-4456729.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Encuadre central de la fotografía del trench" width="800" height="1000" loading="lazy" class="h-full w-full scale-150 object-cover">
+              </span>
+            </label>
+          </li>
+        </ul>
+      </fieldset>
+
+      <div class="min-w-0 md:py-5">
+        <p class="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-noir/60">Colección otoño / invierno</p>
+        <h1 id="nombre-producto" class="font-titre text-4xl font-medium leading-[1.1] lg:text-6xl">Trench Camille Beige</h1>
+        <p class="mt-4 text-base">289,00&nbsp;€</p>
+        <p class="mt-6 max-w-prose text-sm leading-relaxed text-noir/75">Una gabardina de líneas limpias en un beige cálido. Su silueta larga acompaña las capas de entretiempo y deja espacio para un jersey ligero.</p>
+
+        <fieldset class="mt-8 min-w-0">
+          <legend class="mb-3 text-[11px] font-medium uppercase tracking-[0.2em]">Talla</legend>
+          <div class="flex flex-wrap gap-2">
+            <div>
+              <input id="talla-xs" name="talla" type="radio" value="XS" class="peer sr-only">
+              <label for="talla-xs" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-noir/25 px-2 text-sm peer-checked:border-noir peer-checked:bg-noir peer-checked:text-ivory peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">XS</label>
+            </div>
+            <div>
+              <input id="talla-s" name="talla" type="radio" value="S" class="peer sr-only">
+              <label for="talla-s" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-noir/25 px-2 text-sm peer-checked:border-noir peer-checked:bg-noir peer-checked:text-ivory peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">S</label>
+            </div>
+            <div>
+              <input id="talla-m" name="talla" type="radio" value="M" class="peer sr-only" checked>
+              <label for="talla-m" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-noir/25 px-2 text-sm peer-checked:border-noir peer-checked:bg-noir peer-checked:text-ivory peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">M</label>
+            </div>
+            <div>
+              <input id="talla-l" name="talla" type="radio" value="L" class="peer sr-only">
+              <label for="talla-l" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-noir/25 px-2 text-sm peer-checked:border-noir peer-checked:bg-noir peer-checked:text-ivory peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">L</label>
+            </div>
+            <div>
+              <input id="talla-xl" name="talla" type="radio" value="XL" class="peer sr-only">
+              <label for="talla-xl" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-noir/25 px-2 text-sm peer-checked:border-noir peer-checked:bg-noir peer-checked:text-ivory peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">XL</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-6 min-w-0">
+          <legend class="mb-3 text-[11px] font-medium uppercase tracking-[0.2em]">Color</legend>
+          <div class="flex flex-wrap gap-2">
+            <div>
+              <input id="color-beige" name="color" type="radio" value="beige" class="peer sr-only" checked>
+              <label for="color-beige" class="flex min-h-11 cursor-pointer items-center gap-2 border border-noir/25 px-3 text-sm peer-checked:border-noir peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">
+                <span aria-hidden="true" class="h-4 w-4 border border-noir/20 bg-sable"></span> Beige
+              </label>
+            </div>
+            <div>
+              <input id="color-negro" name="color" type="radio" value="negro" class="peer sr-only">
+              <label for="color-negro" class="flex min-h-11 cursor-pointer items-center gap-2 border border-noir/25 px-3 text-sm peer-checked:border-noir peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2">
+                <span aria-hidden="true" class="h-4 w-4 bg-noir"></span> Negro
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <a href="cart.html" class="btn-principal sur-clair mt-8 block text-center">Añadir al carrito</a>
+
+        <div class="mt-8 divide-y divide-noir/15 border-y border-noir/15">
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+              Composición y cuidados
+              <span aria-hidden="true" class="text-lg leading-none group-open:hidden">+</span>
+              <span aria-hidden="true" class="hidden text-lg leading-none group-open:inline">&minus;</span>
+            </summary>
+            <p class="pb-5 text-sm leading-relaxed text-noir/75">Consulta la etiqueta interior para conocer la composición y las instrucciones de limpieza. Guarda la gabardina colgada en una percha ancha.</p>
+          </details>
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+              Envíos y devoluciones
+              <span aria-hidden="true" class="text-lg leading-none group-open:hidden">+</span>
+              <span aria-hidden="true" class="hidden text-lg leading-none group-open:inline">&minus;</span>
+            </summary>
+            <p class="pb-5 text-sm leading-relaxed text-noir/75">Envío gratis en Francia en pedidos desde 150&nbsp;€. Devoluciones gratuitas en un plazo de 30 días.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-16 border-t border-noir/15 pt-12 md:mt-24 md:pt-16" aria-labelledby="titulo-recomendados">
+      <h2 id="titulo-recomendados" class="mb-7 font-titre text-3xl font-medium leading-[1.15] md:mb-9 md:text-4xl">También te puede gustar</h2>
+      <div class="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-8">
+        <article class="carte-produit group min-w-0">
+          <a href="product.html?id=2" class="block">
+            <div class="relative mb-4 aspect-[3/4] overflow-hidden bg-sable">
+              <img src="https://images.pexels.com/photos/23440255/pexels-photo-23440255.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vestido Éloïse de silueta fluida"
+                   width="800" height="1000" loading="lazy"
+                   class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            </div>
+            <h3 class="text-sm font-medium">Robe Fluide Éloïse</h3>
+            <p class="mt-1 text-sm text-noir/60">159,00&nbsp;€</p>
+          </a>
+        </article>
+        <article class="carte-produit group min-w-0">
+          <a href="product.html?id=3" class="block">
+            <div class="relative mb-4 aspect-[3/4] overflow-hidden bg-sable">
+              <img src="https://images.pexels.com/photos/19192216/pexels-photo-19192216.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Trench Rive Gauche de tono beige"
+                   width="800" height="1000" loading="lazy"
+                   class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            </div>
+            <h3 class="text-sm font-medium">Trench Rive Gauche</h3>
+            <p class="mt-1 text-sm text-noir/60">245,00&nbsp;€</p>
+          </a>
+        </article>
+        <article class="carte-produit group min-w-0">
+          <a href="product.html?id=5" class="block">
+            <div class="relative mb-4 aspect-[3/4] overflow-hidden bg-sable">
+              <img src="https://images.pexels.com/photos/20868117/pexels-photo-20868117.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Abrigo Marceau de color beige"
+                   width="800" height="1000" loading="lazy"
+                   class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            </div>
+            <h3 class="text-sm font-medium">Manteau Beige Marceau</h3>
+            <p class="mt-1 text-sm text-noir/60">275,00&nbsp;€</p>
+          </a>
+        </article>
+        <article class="carte-produit group min-w-0">
+          <a href="product.html?id=8" class="block">
+            <div class="relative mb-4 aspect-[3/4] overflow-hidden bg-sable">
+              <img src="https://images.pexels.com/photos/25746339/pexels-photo-25746339.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Trench Colette en una escena urbana"
+                   width="800" height="1000" loading="lazy"
+                   class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]">
+            </div>
+            <h3 class="text-sm font-medium">Trench Colette</h3>
+            <p class="mt-1 text-sm text-noir/60">259,00&nbsp;€</p>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                         -->
+  <!-- ============================================================ -->
+  <footer class="bg-noir text-ivory" aria-labelledby="titulo-footer">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
+
+        <!-- Marca -->
+        <div class="col-span-2 md:col-span-1">
+          <p class="font-titre text-2xl tracking-[0.35em] font-medium mb-3">MAISON</p>
+          <p class="font-titre italic text-taupe text-sm mb-6">L'Art de S'habiller</p>
+          <p class="text-sm leading-relaxed text-ivory/60 max-w-xs">
+            Moda contemporánea francesa. Esenciales atemporales, pensados para durar.
+          </p>
+        </div>
+
+        <!-- Categorías -->
+        <nav aria-label="Categorías">
+          <h3 id="titulo-footer" class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-5">Categorías</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="catalog.html" class="footer-lien">Calzado</a></li>
+            <li><a href="catalog.html" class="footer-lien">Camisas</a></li>
+            <li><a href="catalog.html" class="footer-lien">Pantalones</a></li>
+            <li><a href="catalog.html" class="footer-lien">Accesorios</a></li>
+          </ul>
+        </nav>
+
+        <!-- Información -->
+        <nav aria-label="Información">
+          <h3 class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-5">Información</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#" class="footer-lien">Condiciones generales</a></li>
+            <li><a href="#" class="footer-lien">Política de privacidad</a></li>
+            <li><a href="#" class="footer-lien">Acerca de</a></li>
+          </ul>
+        </nav>
+
+        <!-- Contacto -->
+        <div>
+          <h3 class="text-[11px] uppercase tracking-[0.2em] text-taupe mb-5">Contacto</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="mailto:contact@maison-example.es" class="footer-lien">contact@maison-example.es</a></li>
+            <li>
+              <a href="#" class="footer-lien">Instagram</a> ·
+              <a href="#" class="footer-lien">Pinterest</a>
+            </li>
+            <li><a href="#" class="footer-lien">Servicio al cliente</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-ivory/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-ivory/50">&copy; 2026 MAISON. Todos los derechos reservados.</p>
+        <p class="text-xs text-ivory/50">Diseñado en Francia</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
